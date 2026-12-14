@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>かんたん音楽制作アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">MY LITTLE MUSIC STUDIO</p>
+        <h1>かんたん音楽制作アプリ</h1>
+        <p class="sub">ドレミを選んで、フレーズをつなげて曲を作ろう。</p>
+      </div>
+      <div class="status" id="audioStatus">音源：ピアノ風</div>
+    </header>
+
+    <section class="panel controls">
+      <div class="control">
+        <label for="tempo">テンポ（BPM）</label>
+        <div class="inline"><input id="tempo" type="range" min="50" max="180" value="100"><strong id="tempoValue">100</strong></div>
+      </div>
+      <div class="control">
+        <label for="rhythm">音の長さ</label>
+        <select id="rhythm">
+          <option value="1">4分音符</option>
+          <option value="0.5">8分音符</option>
+          <option value="2">2分音符</option>
+        </select>
+      </div>
+      <div class="transport">
+        <button class="primary" id="playBtn">▶ フレーズ再生</button>
+        <button id="stopBtn">■ 停止</button>
+        <button class="danger" id="clearBtn">入力を消す</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>① メロディーを入力</h2><p>音名ボタンを押すと音が鳴り、下に音符が追加されます。</p></div>
+        <span class="count" id="noteCount">0 音</span>
+      </div>
+      <div class="note-buttons" id="noteButtons">
+        <button data-note="C4"><span>ド</span><small>C4</small></button>
+        <button data-note="D4"><span>レ</span><small>D4</small></button>
+        <button data-note="E4"><span>ミ</span><small>E4</small></button>
+        <button data-note="F4"><span>ファ</span><small>F4</small></button>
+        <button data-note="G4"><span>ソ</span><small>G4</small></button>
+        <button data-note="A4"><span>ラ</span><small>A4</small></button>
+        <button data-note="B4"><span>シ</span><small>B4</small></button>
+        <button data-note="C5"><span>高いド</span><small>C5</small></button>
+      </div>
+      <div class="sequence-wrap">
+        <div class="sequence-label"><strong>入力した音符</strong><span>音符をタップすると削除できます</span></div>
+        <div id="sequence" class="sequence"><p class="empty">まだ音符がありません。上のボタンから入力してください。</p></div>
+      </div>
+      <div class="actions-row">
+        <button id="undoBtn">↶ ひとつ戻す</button>
+        <button id="savePhraseBtn" class="primary">＋ フレーズとして保存</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>② 曲を組み立てる</h2><p>保存したフレーズを並べて、ひとつの曲にできます。</p></div>
+      </div>
+      <div id="phrases" class="phrases"><p class="empty">保存したフレーズはここに表示されます。</p></div>
+      <div class="actions-row">
+        <button id="playSongBtn" class="primary">▶ 曲全体を再生</button>
+        <button id="clearPhrasesBtn" class="danger">保存フレーズを全削除</button>
+      </div>
+    </section>
+
+    <section class="panel analysis-panel">
+      <div class="section-heading">
+        <div><h2>③ 音の解析</h2><p>マイクで音を取り込み、波形と推定した音名を表示します。</p></div>
+        <span class="live-tag" id="micStatus">マイク停止中</span>
+      </div>
+      <div class="analysis-grid">
+        <div class="analysis-box">
+          <h3>波形</h3>
+          <canvas id="waveCanvas" width="640" height="170" aria-label="音声波形"></canvas>
+        </div>
+        <div class="analysis-box pitch-box">
+          <h3>音程の推定</h3>
+          <div class="pitch" id="pitchName">---</div>
+          <p id="pitchHz">周波数：---</p>
+          <p class="hint">※マイク入力からの推定です。周囲の雑音や音量によって誤判定することがあります。</p>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button id="micBtn" class="primary">🎙 マイクを開始</button>
+        <button id="micStopBtn" disabled>マイクを停止</button>
+      </div>
+      <p class="permission-note">マイク機能はブラウザの許可が必要です。通常はHTTPSまたはlocalhostで開いてください。</p>
+    </section>
+
+    <footer>作った曲はこのページを開いている間、一時的に保存されます。</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
